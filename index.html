@@ -1,0 +1,3107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agriculture Skill Development Council - Empowering farmers through skill development, digital literacy, and modern agricultural techniques">
+    <meta name="keywords" content="agriculture, farming, skill development, digital literacy, farmer training">
+    <title>Agriculture Skill Development Council — ASDC</title>
+    
+    <!-- External Resources -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="shortcut icon" href="a.ico" type="image/x-icon">
+    
+    <!-- Inline CSS -->
+    <style>
+        :root {
+            --primary: #1b7a2a;
+            --primary-dark: #14561f;
+            --primary-light: #e8f5e9;
+            --secondary: #ff9800;
+            --dark: #333;
+            --light: #f8f9fa;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation - Updated for Dropdown */
+        .navbar {
+            transition: all 0.3s ease;
+            padding: 15px 0;
+            background: var(--gradient) !important;
+        }
+
+        .navbar.scrolled {
+            padding: 8px 0;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-brand i {
+            margin-right: 8px;
+            font-size: 1.5rem;
+        }
+
+        /* Main dropdown menu styling */
+        .dropdown-menu {
+            background: white;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            padding: 10px 0;
+            margin-top: 10px;
+            min-width: 250px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .dropdown-item {
+            padding: 10px 20px;
+            color: var(--dark);
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            padding-left: 25px;
+        }
+
+        .dropdown-item.active, .dropdown-item:active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .dropdown-divider {
+            margin: 8px 0;
+            opacity: 0.2;
+        }
+
+        .dropdown-header {
+            font-weight: 700;
+            color: var(--primary-dark);
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main nav links styling */
+        .navbar-nav .nav-item {
+            margin: 0 5px;
+        }
+
+        .navbar-nav .nav-link {
+            color: white !important;
+            font-weight: 500;
+            padding: 10px 15px !important;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .navbar-nav .dropdown-toggle::after {
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        /* Special button styling in dropdown */
+        .donate-btn {
+            background-color: var(--secondary);
+            border-radius: 50px;
+            padding: 8px 20px !important;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            color: white !important;
+        }
+
+        .donate-btn:hover {
+            background-color: #e68900;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        /* Mobile dropdown adjustments */
+        @media (max-width: 991px) {
+            .navbar-nav .dropdown-menu {
+                background: rgba(255, 255, 255, 0.1);
+                box-shadow: none;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                max-height: none;
+            }
+            
+            .navbar-nav .dropdown-item {
+                color: white;
+                padding-left: 30px;
+            }
+            
+            .navbar-nav .dropdown-item:hover {
+                background-color: rgba(255, 255, 255, 0.2);
+                color: white;
+            }
+            
+            .dropdown-header {
+                color: rgba(255, 255, 255, 0.8);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(https://e1.pxfuel.com/desktop-wallpaper/434/612/desktop-wallpaper-the-future-of-agriculture-organic-farming.jpg) center/cover;
+            color: white;
+            padding: 120px 0 100px;
+            position: relative;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline-light {
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-light:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            margin-top: 15px;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            position: relative;
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+            border-top: 4px solid var(--primary);
+        }
+
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stats-label {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        /* Courses Section */
+        .courses-section {
+            background-color: var(--light);
+        }
+
+        .course-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-img {
+            height: 180px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        .course-card .card-body {
+            padding: 25px;
+        }
+
+        .course-title {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .course-duration {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            background-color: var(--light);
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-item-info {
+            transform: translateY(0);
+        }
+
+        .gallery-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .gallery-item-date {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* Partners Section */
+        .partner-logo {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--light);
+        }
+
+        .contact-info {
+            list-style: none;
+            padding: 0;
+        }
+
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            width: 30px;
+            height: 30px;
+            background: var(--gradient);
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .contact-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gradient);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            background: #f8f9fa;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .admin-nav {
+            background: var(--gradient);
+            color: white;
+            padding: 15px 0;
+            margin-bottom: 30px;
+        }
+
+        .admin-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .admin-table {
+            width: 100%;
+        }
+
+        .admin-table th {
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        /* Admin Tabs */
+        .admin-tabs {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .admin-tabs .nav-link {
+            color: var(--dark);
+            padding: 15px 20px;
+            border: none;
+            border-radius: 0;
+        }
+
+        .admin-tabs .nav-link.active {
+            background: var(--gradient);
+            color: white;
+        }
+
+        /* QR Code Section */
+        .qr-container {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        .qr-scanner {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .qr-scanner-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .qr-success {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .qr-success i {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Animations */
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* User Authentication Styles */
+        .user-auth {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+        }
+
+        /* Notification Styles */
+        .notification-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            max-width: 350px;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+
+        /* Advisory Members Section */
+        .advisory-section {
+            background-color: var(--light);
+        }
+
+        .advisor-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .advisor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .advisor-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            border: 4px solid var(--primary-light);
+        }
+
+        .advisor-name {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .advisor-role {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .advisor-bio {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Admin Gallery Styles */
+        .admin-gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .admin-gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .admin-gallery-item:hover .admin-gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 100px 0 80px;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .stats-card {
+                margin-bottom: 20px;
+            }
+            
+            .user-auth {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            
+            .notification-container {
+                left: 20px;
+                right: 20px;
+                max-width: none;
+            }
+            
+            .admin-panel {
+                padding: 10px 0;
+            }
+            
+            .admin-tabs .nav-link {
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Accessibility Improvements */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .focus-visible:focus {
+            outline: 2px solid var(--secondary);
+            outline-offset: 2px;
+        }
+
+        /* Form Validation Styles */
+        .is-invalid {
+            border-color: #dc3545;
+            padding-right: calc(1.5em + 0.75rem);
+            background-image: url("https://image2url.com/images/1766072421094-e0c837f3-7f75-45ca-96d5-331b68642e48.jpeg");
+            background-repeat: no-repeat;
+            background-position: right calc(0.375em + 0.1875rem) center;
+            background-size: calc(0.75em + 0.375rem) calc(0.75em + 0.375rem);
+        }
+
+        .invalid-feedback {
+            display: none;
+            width: 100%;
+            margin-top: 0.25rem;
+            font-size: 0.875em;
+            color: #dc3545;
+        }
+
+        .was-validated .form-control:invalid ~ .invalid-feedback,
+        .form-control.is-invalid ~ .invalid-feedback {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- Navigation - Updated with Dropdown -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+        
+            <img src="logo (2).png" alt="" class="logo">
+            <a class="navbar-brand nav-brand" href="#"> ASDC
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- About Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class=" me-1"></i> About
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+                            <li><a class="dropdown-item" href="#about">About ASDC</a></li>
+                            <li><a class="dropdown-item" href="#about">Our Vision</a></li>
+                            <li><a class="dropdown-item" href="#about">Our Mission</a></li>
+                            <li><a class="dropdown-item" href="pillar2.html">Our Works</a></li>
+                            <li><a class="dropdown-item" href="why.html">Why ASDC ?</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#partners">Our Partners</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Training Programs Dropdown - UPDATED WITH ALL PROGRAMS -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="trainingDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-graduation-cap me-1"></i> Training
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="trainingDropdown">
+                            <li><h6 class="dropdown-header">All Training Programs</h6></li>
+                            <li><a class="dropdown-item" href="#courses" onclick="openCourseRegisterModal('Digital Literacy')"><i class="fas fa-laptop-code me-2"></i> Digital Literacy (6 Days)</a></li>
+                            <li><a class="dropdown-item" href="#courses" onclick="openCourseRegisterModal('Medicinal Plant Cultivation')"><i class="fas fa-seedling me-2"></i> Medicinal Plant Cultivation (6 Days)</a></li>
+                            <li><a class="dropdown-item" href="#courses" onclick="openCourseRegisterModal('Polyhouse Farming')"><i class="fas fa-tractor me-2"></i> Polyhouse Farming (6 Days)</a></li>
+                            <li><a class="dropdown-item" href="#courses" onclick="openCourseRegisterModal('Organic Farming')"><i class="fas fa-leaf me-2"></i> Organic Farming (6 Days)</a></li>
+                            <li><a class="dropdown-item" href="#courses" onclick="openCourseRegisterModal('Drone Pilot Training')"><i class="fas fa-drone me-2"></i> Hydroponics (6 Days)</a></li>
+                            <li><a class="dropdown-item" href="#courses" onclick="openCourseRegisterModal('Hydroponics')"><i class="fas fa-tint me-2"></i>Pest Management  (6 Days)</a></li>
+                            <li><a class="dropdown-item" href="#courses" onclick="openCourseRegisterModal('Vermicomposting')"><i class="fas fa-recycle me-2"></i>Financial Literacy  (6 Days)</a></li>
+                            <li><a class="dropdown-item" href="#courses" onclick="openCourseRegisterModal('Precision Farming')"><i class="fas fa-bullseye me-2"></i> Agri Drone Pilot Training (6 Days)</a></li>
+                            <li><a class="dropdown-item" href="#courses" onclick="openCourseRegisterModal('Farm Management')"><i class="fas fa-chart-line me-2"></i> Poultry Farming (6 Days)</a></li>
+                            <li><a class="dropdown-item" href="#courses" onclick="openCourseRegisterModal('Agri Marketing')"><i class="fas fa-store me-2"></i> Goat Farming (6 Days)</a></li>
+                            <li><a class="dropdown-item" href="#courses" onclick="openCourseRegisterModal('Agri Marketing')"><i class="fas fa-store me-2"></i>Mushroom Cultivation (6 Days)</a></li>
+                            <li><a class="dropdown-item" href="#courses" onclick="openCourseRegisterModal('Agri Marketing')"><i class="fas fa-store me-2"></i> Food Processing & Value Enhancement program (6 Days)</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#courses"><i class="fas fa-book me-2"></i> View All Courses</a></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#courseRegisterModal"><i class="fas fa-edit me-2"></i> Register for Course</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Advisory Dropdown - LINKED TO ADVISORY SECTION -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="advisoryDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-users me-1"></i> Advisory
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="advisoryDropdown">
+                            <li><h6 class="dropdown-header">Advisory Board</h6></li>
+                            <li><a class="dropdown-item" href="#advisory"><i class="fas fa-user-tie me-2"></i> Advisory Members</a></li>
+                            <li><a class="dropdown-item" href="#contact"><i class="fas fa-users-cog me-2"></i> Board of Governors</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                        </ul>
+                    </li>
+
+                    <!-- Media Dropdown - LINKED TO GALLERY SECTION -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="galleryDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-images me-1"></i> Media
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="galleryDropdown">
+                            <li><h6 class="dropdown-header">Photo Gallery</h6></li>
+                            <li><a class="dropdown-item" href="#gallery"><i class="fas fa-camera me-2"></i> Photo Gallery</a></li>
+                            <li><a class="dropdown-item" href="#gallery"><i class="fas fa-calendar-alt me-2"></i> Training Events</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#gallery"><i class="fas fa-eye me-2"></i> View All Media</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Contact Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="contactDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-envelope me-1"></i> Contact
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="contactDropdown">
+                            <li><a class="dropdown-item" href="#contact"><i class="fas fa-phone me-2"></i> Contact Us</a></li>
+                            <li><a class="dropdown-item" href="#contact"><i class="fas fa-comment me-2"></i> Send Message</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#contact"><i class="fas fa-map-marker-alt me-2"></i> Office Locations</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Donate Button -->
+                    <li class="nav-item">
+                        <a class="nav-link donate-btn" href="payment2.html" data-bs-toggle="" data-bs-target="paymentmodal">
+                            <i class="fas fa-heart me-1" aria-hidden="true"></i> Donate
+                        </a>
+                    </li>
+
+                    <!-- User Account Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user me-1"></i> <span id="userStatus">Account</span>
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">
+                                <i class="fas fa-sign-in-alt me-2"></i> Login
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#registerModal">
+                                <i class="fas fa-user-plus me-2"></i> Register
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#courseRegisterModal">
+                                <i class="fas fa-book me-2"></i> Register for Course
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#adminLoginModal">
+                                <i class="fas fa-lock me-2"></i> Admin Login
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center hero-content">
+                    <h1 class="hero-title animate-fade-in">Creating the Next Generation of Farmers</h1>
+                    <p class="hero-subtitle animate-fade-in">Skill development • Digital literacy • Modern agricultural techniques</p>
+                    <div class="mt-4 animate-fade-in">
+                        <a href="#courses" class="btn btn-primary btn-lg me-2">Explore Courses</a>
+                        <a href="#contact" class="btn btn-outline-light btn-lg">Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title text-center">About ASDC</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6 about-content">
+                    <p class="">Agriculture Skill Development Council (ASDC) is a Section-8  company registered under the Companies Act, India, founded by  young and passionate professional with a vision to transform farmers into Agri-preneurs and build a sustainable, innovation-driven agricultural ecosystem. ASDC is a pioneering organization dedicated to empowering farmers, rural youth, and aspiring agri-entrepreneurs with modern skills, digital capabilities, and entrepreneurial mindsets to create profitable and future-ready agricultural enterprises.</p>
+                    <p>ASDC was established to strengthen the capacity of farmers beyond traditional cultivation by enabling them to adopt entrepreneurship, value addition, technology adoption, and market-oriented farming practices. The Council focuses on enhancing farm productivity, improving income levels, and generating rural employment by nurturing agri-startups and farmer-led enterprises.</p> 
+                    <div class="mt-4">
+                        <h3>Our Vision</h3>
+                        <p>To become a leading farmers knowledge center in India providing consultancy and training through industry specific research thereby creating a new generation of farmers.</p>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h3>Our Mission</h3>
+                        <p>We collaborate with public and private organizations to create, integrate and deliver knowledge in the field of agriculture and digital literacy to empowering our Annadata's.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="stats-card">
+                                <div class="stats-number" id="statCourses">0</div>
+                                <div class="stats-label">Courses Offered</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stats-card">
+                                <div class="stats-number" id="statTrained">800+</div>
+                                <div class="stats-label">Farmers Trained</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stats-card">
+                                <div class="stats-number" id="statPartners">0</div>
+                                <div class="stats-label">Industry Partners</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stats-card">
+                                <div class="stats-number" id="statAdvisors">0</div>
+                                <div class="stats-label">Advisory Members</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <h2 class="section-title text-center">Our Courses</h2>
+            <div class="loading-spinner" id="coursesLoading">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading courses...</span>
+                </div>
+            </div>
+            <div class="row g-4" id="coursesGrid">
+                <!-- Courses will be populated by JavaScript -->
+            </div>
+        </div>
+        <div class="text-center mt-5">
+            <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#allCoursesModal">
+                View All Courses <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Advisory Members Section -->
+    <section id="advisory" class="advisory-section">
+        <div class="container">
+            <h2 class="section-title text-center">Advisory Members</h2>
+            <p class="text-center mb-5">Meet our esteemed advisory board members who guide our mission</p>
+            <div class="row g-4" id="advisoryGrid">
+                <!-- Advisory members will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title text-center">Our Gallery</h2>
+            <p class="text-center mb-5">Capturing moments from our training programs, events, and success stories</p>
+            <div class="loading-spinner" id="galleryLoading">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading gallery...</span>
+                </div>
+            </div>
+            <div class="row g-4" id="galleryGrid">
+                <!-- Gallery items will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section id="partners" class="partners-section">
+        <div class="container">
+            <h2 class="section-title text-center">Our Partners</h2>
+            <div class="row g-4 justify-content-center" id="partnersRow">
+                <!-- Partners will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title text-center">Contact Us</h2>
+            <div class="row">
+                <div class="col-lg-5 mb-4 mb-lg-0">
+                    <h3>Get in Touch</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone" aria-hidden="true"></i> +91 9990723340</li>
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i> contactsasdc@gmail.com</li>
+                        <li><i class="fas fa-globe" aria-hidden="true"></i>asdc.info</li>
+                        <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i>G28/61,Sector -3 Rohini,Delhi 110085</li>
+                    </ul>
+
+                    <div class="mt-5">
+                        <h3>Board of Governors</h3>
+                        <div class="mt-3">       
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="flex-shrink-0">
+                                    <img src="https://image2url.com/images/1766120955554-dde2b3cf-975c-41df-8ba2-255afb8cf1eb.png" class="rounded-circle" width="50" height="50" alt="Kamlesh Singh">
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h4 class="h6 mb-0">Mr. Kamlesh Kumar Singh</h4>
+                                    <small class="text-muted">Director</small>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="flex-shrink-0">
+                                    <img src="https://image2url.com/images/1766123368365-ccda6a96-9bdb-4e60-87b4-eecc54eeae2f.jpeg" class="rounded-circle" width="50" height="50" alt="Pavan Yadav">
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h4 class="h6 mb-0">Mr. Pavan Yadav</h4>
+                                    <small class="text-muted">Director</small>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="contact-card">
+                        <h3 class="mb-4">Send us a Message</h3>
+                        <form id="contactForm" novalidate>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="contactName" class="form-label required">Your Name</label>
+                                    <input type="text" class="form-control" id="contactName" name="name" required>
+                                    <div class="invalid-feedback">Please provide your name.</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="contactEmail" class="form-label required">Email Address</label>
+                                    <input type="email" class="form-control" id="contactEmail" name="email" required>
+                                    <div class="invalid-feedback">Please provide a valid email address.</div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="contactPhone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="contactPhone" name="phone">
+                            </div>
+                            <div class="mb-3">
+                                <label for="contactMessage" class="form-label required">Message</label>
+                                <textarea class="form-control" id="contactMessage" rows="5" name="message" required></textarea>
+                                <div class="invalid-feedback">Please provide a message.</div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Courses Modal -->
+    <div class="modal fade" id="allCoursesModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5">All Courses</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Course Name</th>
+                                    <th scope="col">Duration</th>
+                                    <th scope="col">Description</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allCoursesTable">
+                                <!-- Courses will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <img src="logo (2).png" alt="ASDC Logo" class="footer-logo mb-3">
+                    <h3 class="text-white mb-4"><i class="" aria-hidden="true"></i> ASDC</h3>
+                    <p>Empowering farmers through skill development, digital literacy, and modern agricultural techniques.</p>
+                    <div class="social-icons mt-4">
+                        <a href="https://www.facebook.com/share/1AF2ToCX7C/" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>                      
+                        <a href="https://www.linkedin.com/in/agriculture-skill-development-council-52840b263" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h3 class="text-white mb-4 h5">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="#advisory">Advisory</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#partners">Partners</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#courses" data-bs-toggle="modal" data-bs-target="#allCoursesModal">View All Courses</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4 mb-md-0">
+                    <h3 class="text-white mb-4 h5">Our Courses</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="openCourseRegisterModal('Digital Literacy')">Digital Literacy</a></li>
+                        <li><a href="#" onclick="openCourseRegisterModal('Organic Farming')">Organic Farming</a></li>
+                        <li><a href="#" onclick="openCourseRegisterModal('Drone Pilot Training')">Drone Pilot Training</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#allCoursesModal">View All Courses</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h3 class="text-white mb-4 h5">Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone me-2" aria-hidden="true"></i> +91 9990723340</li>
+                        <li><i class="fas fa-envelope me-2" aria-hidden="true"></i> contactasdc@gmail.com</li>
+                        <li><i class="fas fa-globe me-2" aria-hidden="true"></i>asdc.info</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; <span id="currentYear"></span> Agriculture Skill Development Council. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Donate Modal -->
+    <div class="modal fade" id="donateModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5">Support Our Mission</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-heart fa-3x text-danger mb-3" aria-hidden="true"></i>
+                                <h3>Help Us Empower Farmers</h3>
+                                <p class="text-muted">Your donation helps us provide training and resources to farmers across India.</p>
+                            </div>
+                            <form id="donateForm" novalidate>
+                                <div class="mb-3">
+                                    <label for="customAmount" class="form-label required">Donation Amount (₹)</label>
+                                    <div class="row g-2">
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-primary w-100 amount-btn" data-amount="500">₹500</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-primary w-100 amount-btn" data-amount="1000">₹1000</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-primary w-100 amount-btn" data-amount="2000">₹2000</button>
+                                        </div>
+                                    </div>
+                                    <input type="number" class="form-control mt-2" id="customAmount" placeholder="Enter custom amount" min="100" required>
+                                    <div class="invalid-feedback">Please enter a valid amount (minimum ₹100).</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="donateName" class="form-label required">Full Name</label>
+                                    <input type="text" class="form-control" id="donateName" name="name" required>
+                                    <div class="invalid-feedback">Please provide your name.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="donateEmail" class="form-label required">Email Address</label>
+                                    <input type="email" class="form-control" id="donateEmail" name="email" required>
+                                    <div class="invalid-feedback">Please provide a valid email address.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="donatePhone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="donatePhone" name="phone">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="donateMessage" class="form-label">Message (Optional)</label>
+                                    <textarea class="form-control" id="donateMessage" rows="3" name="message" placeholder="Any specific purpose for your donation?"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-heart me-2" aria-hidden="true"></i> Donate Now
+                                </button>
+                            </form>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="qr-container">
+                                <h3 class="h5 mb-3">Scan to Donate</h3>
+                                <div class="qr-scanner" id="qrScanner">
+                                    <div class="qr-scanner-animation"></div>
+                                    <div class="qr-code text-center p-3">
+                                        <div class="mb-2">
+                                            <i class="fas fa-qrcode fa-3x text-muted" aria-hidden="true"></i>
+                                        </div>
+                                        <small>QR Code Scanner Active</small>
+                                        <div class="mt-2">
+                                            <small class="text-muted">Point camera at QR code</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="qr-success" id="qrSuccess">
+                                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                                    <h4 class="h5 text-success">Payment Successful!</h4>
+                                    <p class="text-muted">Thank you for your donation.</p>
+                                    <button class="btn btn-primary" onclick="resetQRScanner()">Scan Again</button>
+                                </div>
+                                <div class="mt-3">
+                                    <p class="text-muted small">Supported Payment Apps:</p>
+                                    <div class="d-flex justify-content-center gap-3">
+                                        <i class="fab fa-google-pay fa-2x text-primary" aria-hidden="true"></i>
+                                        <i class="fab fa-paypal fa-2x text-primary" aria-hidden="true"></i>
+                                        <i class="fas fa-mobile-alt fa-2x text-primary" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5">User Login</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm" novalidate>
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                            <div class="invalid-feedback">Please provide a valid email address.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                            <div class="invalid-feedback">Please provide your password.</div>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberLogin">
+                            <label class="form-check-label" for="rememberLogin">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p class="mb-0">Don't have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal" data-bs-dismiss="modal">Register here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Registration Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5">Create Account</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="userRegistrationForm" novalidate>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="firstName" class="form-label required">First Name</label>
+                                <input type="text" class="form-control" id="firstName" name="firstName" required>
+                                <div class="invalid-feedback">Please provide your first name.</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="lastName" class="form-label required">Last Name</label>
+                                <input type="text" class="form-control" id="lastName" name="lastName" required>
+                                <div class="invalid-feedback">Please provide your last name.</div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regEmail" class="form-label required">Email Address</label>
+                            <input type="email" class="form-control" id="regEmail" name="email" required>
+                            <div class="invalid-feedback">Please provide a valid email address.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPhone" class="form-label required">Phone Number</label>
+                            <input type="tel" class="form-control" id="regPhone" name="phone" required>
+                            <div class="invalid-feedback">Please provide your phone number.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassword" class="form-label required">Password</label>
+                            <input type="password" class="form-control" id="regPassword" name="password" required minlength="6">
+                            <div class="invalid-feedback">Password must be at least 6 characters long.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label required">Confirm Password</label>
+                            <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required>
+                            <div class="invalid-feedback">Passwords do not match.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="regLocation" class="form-label required">Location</label>
+                            <input type="text" class="form-control" id="regLocation" name="location" required>
+                            <div class="invalid-feedback">Please provide your location.</div>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">I agree to the <a href="#">Terms & Conditions</a></label>
+                            <div class="invalid-feedback">You must agree to the terms and conditions.</div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Create Account</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p class="mb-0">Already have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal fade" id="adminLoginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5">Admin Login</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="adminLoginForm" novalidate>
+                        <div class="mb-3">
+                            <label for="adminUsername" class="form-label">Username</label>
+                            <input type="text" class="form-control" id="adminUsername" required>
+                            <div class="invalid-feedback">Please provide your username.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="adminPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="adminPassword" required>
+                            <div class="invalid-feedback">Please provide your password.</div>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <small class="text-muted"></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Registration Modal -->
+    <div class="modal fade" id="courseRegisterModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5">Course Registration</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="courseRegistrationForm" novalidate>
+                        <div class="mb-3">
+                            <label for="regCourseSelect" class="form-label required">Select Course</label>
+                            <select class="form-select" id="regCourseSelect" name="course" required>
+                                <option value="">Choose a course</option>
+                            </select>
+                            <div class="invalid-feedback">Please select a course.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="courseName" class="form-label required">Full Name</label>
+                            <input type="text" class="form-control" id="courseName" name="name" required>
+                            <div class="invalid-feedback">Please provide your name.</div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="courseEmail" class="form-label required">Email Address</label>
+                                <input type="email" class="form-control" id="courseEmail" name="email" required>
+                                <div class="invalid-feedback">Please provide a valid email address.</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="coursePhone" class="form-label required">Phone Number</label>
+                                <input type="tel" class="form-control" id="coursePhone" name="phone" required>
+                                <div class="invalid-feedback">Please provide your phone number.</div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="courseLocation" class="form-label required">Location</label>
+                            <input type="text" class="form-control" id="courseLocation" name="location" required>
+                            <div class="invalid-feedback">Please provide your location.</div>
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary">Register Now</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="admin-nav">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0 text-white"><i class="fas fa-tachometer-alt me-2" aria-hidden="true"></i> Admin Dashboard</h3>
+                    <div>
+                        <button id="logoutBtn" class="btn btn-outline-light me-2"><i class="fas fa-sign-out-alt me-1" aria-hidden="true"></i> Logout</button>
+                        <button id="backToSiteBtn" class="btn btn-light"><i class="fas fa-globe me-1" aria-hidden="true"></i> Back to Site</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Admin Tabs -->
+            <div class="admin-tabs">
+                <ul class="nav nav-pills" id="adminTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="dashboard-tab" data-bs-toggle="tab" data-bs-target="#dashboard" type="button" role="tab">Dashboard</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="courses-tab" data-bs-toggle="tab" data-bs-target="#courses-admin" type="button" role="tab">Courses</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="advisory-tab" data-bs-toggle="tab" data-bs-target="#advisory-admin" type="button" role="tab">Advisory</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="gallery-tab" data-bs-toggle="tab" data-bs-target="#gallery-admin" type="button" role="tab">Gallery</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="donations-tab" data-bs-toggle="tab" data-bs-target="payment-button" type="button" role="tab">Donations</button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="adminTabContent">
+                <!-- Dashboard Tab -->
+                <div class="tab-pane fade show active" id="dashboard" role="tabpanel">
+                    <div class="row">
+                        <div class="col-md-6 col-lg-3">
+                            <div class="admin-card text-center">
+                                <div class="stats-number" id="adminTotalRegs">0</div>
+                                <div class="stats-label">Total Registrations</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="admin-card text-center">
+                                <div class="stats-number" id="adminTotalMsgs">0</div>
+                                <div class="stats-label">Total Messages</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="admin-card text-center">
+                                <div class="stats-number" id="adminCourses">0</div>
+                                <div class="stats-label">Courses</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-3">
+                            <div class="admin-card text-center">
+                                <div class="stats-number" id="adminDonations">0</div>
+                                <div class="stats-label">Donations</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h3 class="mb-0 h4">Course Registrations</h3>
+                            <div>
+                                <button id="exportCSVBtn" class="btn btn-outline-primary me-2"><i class="fas fa-file-csv me-1" aria-hidden="true"></i> Export CSV</button>
+                                <button id="clearRegsBtn" class="btn btn-outline-danger"><i class="fas fa-trash me-1" aria-hidden="true"></i> Clear All</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-striped admin-table" id="registrationsTable">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">ID</th>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Email</th>
+                                        <th scope="col">Phone</th>
+                                        <th scope="col">Course</th>
+                                        <th scope="col">Location</th>
+                                        <th scope="col">Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="admin-card">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h3 class="mb-0 h4">Contact Messages</h3>
+                            <div>
+                                <button id="exportMessagesCSV" class="btn btn-outline-primary me-2"><i class="fas fa-file-csv me-1" aria-hidden="true"></i> Export CSV</button>
+                                <button id="clearMsgsBtn" class="btn btn-outline-danger"><i class="fas fa-trash me-1" aria-hidden="true"></i> Clear All</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-striped admin-table" id="messagesTable">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">ID</th>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Email</th>
+                                        <th scope="col">Phone</th>
+                                        <th scope="col">Message</th>
+                                        <th scope="col">Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Courses Management Tab -->
+                <div class="tab-pane fade" id="courses-admin" role="tabpanel">
+                    <div class="admin-card">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h3 class="mb-0 h4">Manage Courses</h3>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCourseModal">
+                                <i class="fas fa-plus me-1" aria-hidden="true"></i> Add New Course
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-striped admin-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">ID</th>
+                                        <th scope="col">Course Name</th>
+                                        <th scope="col">Duration</th>
+                                        <th scope="col">Image</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="coursesTableBody">
+                                    <!-- Courses will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advisory Management Tab -->
+                <div class="tab-pane fade" id="advisory-admin" role="tabpanel">
+                    <div class="admin-card">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h3 class="mb-0 h4">Manage Advisory Members</h3>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addAdvisoryModal">
+                                <i class="fas fa-plus me-1" aria-hidden="true"></i> Add Advisory Member
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-striped admin-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">ID</th>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Role</th>
+                                        <th scope="col">Image</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="advisoryTableBody">
+                                    <!-- Advisory members will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Tab -->
+                <div class="tab-pane fade" id="gallery-admin" role="tabpanel">
+                    <div class="admin-card">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h3 class="mb-0 h4">Gallery Management</h3>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addGalleryModal">
+                                <i class="fas fa-plus me-1" aria-hidden="true"></i> Add Image
+                            </button>
+                        </div>
+                        <div class="row" id="galleryImages">
+                            <!-- Gallery images will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Donations Tab -->
+                <div class="tab-pane fade" id="donations" role="tabpanel">
+                    <div class="admin-card">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h3 class="mb-0 h4">Donation Records</h3>
+                            <button id="exportDonationsCSV" class="btn btn-outline-primary">
+                                <i class="fas fa-file-csv me-1" aria-hidden="true"></i> Export CSV
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-striped admin-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">ID</th>
+                                        <th scope="col">Donor Name</th>
+                                        <th scope="col">Email</th>
+                                        <th scope="col">Amount (₹)</th>
+                                        <th scope="col">Phone</th>
+                                        <th scope="col">Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="donationsTableBody">
+                                    <!-- Donations will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Course Modal -->
+    <div class="modal fade" id="addCourseModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5">Add New Course</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addCourseForm" novalidate>
+                        <div class="mb-3">
+                            <label for="newCourseName" class="form-label required">Course Name</label>
+                            <input type="text" class="form-control" id="newCourseName" name="courseName" required>
+                            <div class="invalid-feedback">Please provide a course name.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newCourseDuration" class="form-label required">Duration</label>
+                            <input type="text" class="form-control" id="newCourseDuration" name="duration" placeholder="e.g., 5 Days" required>
+                            <div class="invalid-feedback">Please provide the course duration.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newCourseImageUrl" class="form-label required">Course Image URL</label>
+                            <input type="url" class="form-control" id="newCourseImageUrl" name="imageUrl" required>
+                            <div class="invalid-feedback">Please provide a valid image URL.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newCourseDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="newCourseDescription" name="description" rows="3"></textarea>
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary">Add Course</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Advisory Member Modal -->
+    <div class="modal fade" id="addAdvisoryModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5">Add Advisory Member</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addAdvisoryForm" novalidate>
+                        <div class="mb-3">
+                            <label for="newAdvisorName" class="form-label required">Full Name</label>
+                            <input type="text" class="form-control" id="newAdvisorName" name="name" required>
+                            <div class="invalid-feedback">Please provide a name.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newAdvisorRole" class="form-label required">Role/Position</label>
+                            <input type="text" class="form-control" id="newAdvisorRole" name="role" placeholder="e.g., Agricultural Expert" required>
+                            <div class="invalid-feedback">Please provide a role.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newAdvisorImageUrl" class="form-label required">Image URL</label>
+                            <input type="url" class="form-control" id="newAdvisorImageUrl" name="imageUrl" required>
+                            <div class="invalid-feedback">Please provide a valid image URL.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newAdvisorBio" class="form-label">Bio/Description</label>
+                            <textarea class="form-control" id="newAdvisorBio" name="bio" rows="3"></textarea>
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary">Add Member</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Gallery Image Modal -->
+    <div class="modal fade" id="addGalleryModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5">Add Gallery Image</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addGalleryForm" novalidate>
+                        <div class="mb-3">
+                            <label for="newImageTitle" class="form-label required">Image Title</label>
+                            <input type="text" class="form-control" id="newImageTitle" name="imageTitle" required>
+                            <div class="invalid-feedback">Please provide an image title.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newGalleryDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="newGalleryDescription" name="description" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newImageUrl" class="form-label required">Image URL</label>
+                            <input type="url" class="form-control" id="newImageUrl" name="imageUrl" required>
+                            <div class="invalid-feedback">Please provide a valid image URL.</div>
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary">Add Image</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Agriculture Skill Development Council",
+        "url": "https://www.asdc.net.in",
+        "logo": "https://www.asdc.net.in/logo.png",
+        "description": "Empowering farmers through skill development, digital literacy, and modern agricultural techniques",
+        "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "India"
+        },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-9870167197",
+            "contactType": "customer service",
+            "email": "contactasdc@gmail.com"
+        },
+        "sameAs": [
+            "https://www.facebook.com/asdc",
+            "https://www.twitter.com/asdc",
+            "https://www.instagram.com/asdc",
+            "https://www.linkedin.com/company/asdc"
+        ]
+    }
+    </script>
+    
+    <script>
+        // Data and configuration
+        let COURSES = [
+            { id: 1, name: 'Digital Literacy', duration: '6 Days', image: 'https://www.agrifarming.in/wp-content/uploads/Digital-Agriculture-in-India2.jpg' },
+            { id: 2, name: 'Medicinal Plant Cultivation', duration: '6 Days', image: 'https://static.vecteezy.com/system/resources/thumbnails/041/912/906/small_2x/ai-generated-herbal-and-medical-plants-are-arranged-on-a-wooden-table-photo.jpg' },
+            { id: 3, name: 'Polyhouse Farming', duration: '6 Days', image: 'https://www.shutterstock.com/image-photo/clear-plastic-poly-film-greenhouse-600nw-2309500671.jpg' },
+            { id: 4, name: 'Organic Farming', duration: '6 Days', image: 'https://www.iberdrola.com/documents/20125/40885/Cesta_compra_746x419.jpg/f4bb7445-2c87-c127-90fb-1a2bab0878b8?t=1627894032407' },
+            { id: 5, name: 'Drone Pilot Training', duration: '6 Days', image: 'https://d17ocfn2f5o4rl.cloudfront.net/wp-content/uploads/2020/04/drones-and-UAV-mapping.jpg' },
+            { id: 6, name: 'Hydroponics', duration: '6 Days', image: 'https://www.jains.com/JainGreenhouse/images/Hydrophonics_770x441.jpg' },
+            { id: 7, name: 'Vermicomposting', duration: '6 Days', image: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+            { id: 8, name: 'Precision Farming', duration: '6 Days', image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+            { id: 9, name: 'Farm Management', duration: '6 Days', image: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+            { id: 10, name: 'Agri Marketing', duration: '6 Days', image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' }
+        ];
+
+        // Advisory Members Data
+        const ADVISORY_MEMBERS = [
+            {
+                id: 1,
+                name: 'Dr. Rabindra Nath Pandaria',
+                role: '(JD(Ext.), Principal Scientist-ICAR)',
+                image: 'https://image2url.com/images/1766068953501-f34c96cd-23a4-49ad-b8b2-d656bbec39c5.png',
+                bio: 'Extension systems,Climate change Adaptation ,Socio -  Economic Assessment,Farmer Particaptory Reasearch'
+            },
+            {
+                id: 2,
+                name: 'Dr.Yuvraj Yadav',
+                role: '(Educationist)',
+                image: 'https://image2url.com/images/1766069204511-1c5c235d-6a32-476c-a889-c588d98035e1.png',
+                bio: 'Agriculture Acadamician '
+            },
+            {
+                id: 3,
+                name: 'Dr Atul Gupta',
+                role: 'Director - IIAASD',
+                image: 'https://image2url.com/images/1766069544653-11e2115e-4902-46c5-9dfe-d83824387466.png',
+                bio: 'Leading Authority On Organic Farming Practices In India'
+            },
+           
+        ];
+
+        const PARTNERS = [
+            { name: 'International Institute of Advance Agriculture Skill Development', logo: 'IIAASD' },
+            { name: 'PVR Aqua Culture Pvt Ltd.',logo:'PVR' },
+            { name: 'Chaddha Sales Pvt Ltd.', logo: 'CHADDHA' },
+            { name: 'NIMS University', logo: 'NIMS' },
+            { name: 'GD Goenka University', logo: 'GDGU' },
+            { name: 'Quantum University', logo: 'QU' }
+        ];
+
+        // Sample gallery images
+        const SAMPLE_GALLERY = [
+            {
+                id: 1,
+                title: 'Digital Literacy Training',
+                description: 'Farmers learning digital skills for modern agriculture',
+                imageUrl: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                date: '2024-01-15'
+            },
+            {
+                id: 2,
+                title: 'Organic Farming Workshop',
+                description: 'Hands-on training in organic farming techniques',
+                imageUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                date: '2024-01-20'
+            },
+            {
+                id: 3,
+                title: 'Drone Technology Demo',
+                description: 'Demonstrating agricultural drone applications',
+                imageUrl: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                date: '2024-02-05'
+            },
+            {
+                id: 4,
+                title: 'Farmers Success Stories',
+                description: 'Celebrating successful farmers from our programs',
+                imageUrl: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+                date: '2024-02-12'
+            }
+        ];
+
+        // LocalStorage keys
+        const LS_KEYS = {
+            REGISTRATIONS: 'asdc_registrations',
+            MESSAGES: 'asdc_messages',
+            ADMIN_CREDENTIALS: 'asdc_admin_credentials',
+            USERS: 'asdc_users',
+            DONATIONS: 'asdc_donations',
+            COURSES: 'asdc_courses',
+            ADVISORY_MEMBERS: 'asdc_advisory_members',
+            GALLERY: 'asdc_gallery'
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year in footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Load data from localStorage
+            loadFromLocalStorage();
+            
+            // Initialize stats counters
+            initializeStats();
+            
+            // Populate courses
+            renderCourses();
+            
+            // Populate advisory members
+            renderAdvisoryMembers();
+            
+            // Populate gallery
+            renderGallery();
+            
+            // Populate partners
+            renderPartners();
+            
+            // Populate course select in registration modal
+            populateCourseSelect();
+            
+            // Initialize admin credentials if not set
+            initializeAdminCredentials();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Initialize navbar scroll behavior
+            initNavbarScroll();
+            
+            // Check if user is logged in
+            checkUserLoginStatus();
+            
+            // Initialize QR scanner simulation
+            initializeQRScanner();
+            
+            // Add focus-visible class for keyboard navigation
+            initFocusVisible();
+        });
+
+        // Initialize focus-visible for keyboard navigation
+        function initFocusVisible() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Tab') {
+                    document.body.classList.add('focus-visible');
+                }
+            });
+            
+            document.addEventListener('mousedown', function() {
+                document.body.classList.remove('focus-visible');
+            });
+        }
+
+        // Load data from localStorage
+        function loadFromLocalStorage() {
+            const savedCourses = localStorage.getItem(LS_KEYS.COURSES);
+            if (savedCourses) {
+                COURSES = JSON.parse(savedCourses);
+            }
+        }
+
+        // Save data to localStorage
+        function saveToLocalStorage() {
+            localStorage.setItem(LS_KEYS.COURSES, JSON.stringify(COURSES));
+        }
+
+        // Initialize statistics
+        function initializeStats() {
+            // Set static stats
+            document.getElementById('statCourses').textContent = COURSES.length;
+            document.getElementById('statPartners').textContent = PARTNERS.length;
+            document.getElementById('statAdvisors').textContent = ADVISORY_MEMBERS.length;
+            
+            // Set dynamic stats from localStorage
+            const registrations = getRegistrations();
+            document.getElementById('statTrained').textContent ="850+" 
+            
+            // Admin panel stats
+            const messages = getMessages();
+            const donations = getDonations();
+            
+            document.getElementById('adminTotalRegs').textContent = registrations.length;
+            document.getElementById('adminTotalMsgs').textContent = messages.length;
+            document.getElementById('adminCourses').textContent = COURSES.length;
+            document.getElementById('adminDonations').textContent = donations.length;
+        }
+
+        // Render courses to the page
+        function renderCourses() {
+            const coursesGrid = document.getElementById('coursesGrid');
+            const loadingSpinner = document.getElementById('coursesLoading');
+            
+            // Show loading spinner
+            loadingSpinner.style.display = 'block';
+            coursesGrid.innerHTML = '';
+            
+            // Simulate loading delay for better UX
+            setTimeout(() => {
+                COURSES.forEach(course => {
+                    const col = document.createElement('div');
+                    col.className = 'col-md-6 col-lg-4';
+                    col.innerHTML = `
+                        <div class="course-card">
+                            <img src="${course.image}" class="course-img card-img-top" alt="${course.name}" loading="lazy">
+                            <div class="card-body">
+                                <h3 class="course-title h5">${course.name}</h3>
+                                <p class="card-text">Practical hands-on training and certification in ${course.name.toLowerCase()}.</p>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="course-duration"><i class="fas fa-clock me-1" aria-hidden="true"></i> ${course.duration}</span>
+                                    <button class="btn btn-sm btn-primary" onclick="openCourseRegisterModal('${course.name}')">Register Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    coursesGrid.appendChild(col);
+                });
+                
+                // Hide loading spinner
+                loadingSpinner.style.display = 'none';
+            }, 500);
+        }
+
+        // Render advisory members to the page
+        function renderAdvisoryMembers() {
+            const advisoryGrid = document.getElementById('advisoryGrid');
+            advisoryGrid.innerHTML = '';
+            
+            ADVISORY_MEMBERS.forEach(member => {
+                const col = document.createElement('div');
+                col.className = 'col-md-6 col-lg-3';
+                col.innerHTML = `
+                    <div class="advisor-card">
+                        <img src="${member.image}" class="advisor-img" alt="${member.name}" loading="lazy">
+                        <h4 class="advisor-name">${member.name}</h4>
+                        <div class="advisor-role">${member.role}</div>
+                        <p class="advisor-bio">${member.bio}</p>
+                    </div>
+                `;
+                advisoryGrid.appendChild(col);
+            });
+        }
+
+        // Render gallery to the page
+        function renderGallery() {
+            const galleryGrid = document.getElementById('galleryGrid');
+            const loadingSpinner = document.getElementById('galleryLoading');
+            
+            // Show loading spinner
+            loadingSpinner.style.display = 'block';
+            galleryGrid.innerHTML = '';
+            
+            // Simulate loading delay for better UX
+            setTimeout(() => {
+                const gallery = getGalleryImages();
+                
+                if (gallery.length === 0) {
+                    // If no gallery images, show sample images
+                    SAMPLE_GALLERY.forEach(item => {
+                        const col = document.createElement('div');
+                        col.className = 'col-md-6 col-lg-3';
+                        col.innerHTML = `
+                            <div class="gallery-item">
+                                <img src="${item.imageUrl}" alt="${item.title}" loading="lazy">
+                                <div class="gallery-item-info">
+                                    <div class="gallery-item-title">${item.title}</div>
+                                    <div class="gallery-item-date">${formatDate(item.date)}</div>
+                                </div>
+                            </div>
+                        `;
+                        galleryGrid.appendChild(col);
+                    });
+                } else {
+                    // Show actual gallery images
+                    gallery.forEach(item => {
+                        const col = document.createElement('div');
+                        col.className = 'col-md-6 col-lg-3';
+                        col.innerHTML = `
+                            <div class="gallery-item">
+                                <img src="${item.url}" alt="${item.title}" loading="lazy">
+                                <div class="gallery-item-info">
+                                    <div class="gallery-item-title">${item.title}</div>
+                                    <div class="gallery-item-date">${formatDate(item.date)}</div>
+                                </div>
+                            </div>
+                        `;
+                        galleryGrid.appendChild(col);
+                    });
+                }
+                
+                // Hide loading spinner
+                loadingSpinner.style.display = 'none';
+            }, 500);
+        }
+
+        // Format date for display
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // Render partners to the page
+        function renderPartners() {
+            const partnersRow = document.getElementById('partnersRow');
+            partnersRow.innerHTML = '';
+            
+            PARTNERS.forEach(partner => {
+                const col = document.createElement('div');
+                col.className = 'col-6 col-md-4 col-lg-3';
+                col.innerHTML = `
+                    <div class="partner-logo">
+                        <h4 class="h5 mb-0 text-center">${partner.logo}</h4>
+                    </div>
+                    <div class="text-center mt-2 small">${partner.name}</div>
+                `;
+                partnersRow.appendChild(col);
+            });
+        }
+
+        // Populate course select in registration modal
+        function populateCourseSelect() {
+            const select = document.getElementById('regCourseSelect');
+            select.innerHTML = '<option value="">Choose a course</option>';
+            COURSES.forEach(course => {
+                const option = document.createElement('option');
+                option.value = course.name;
+                option.textContent = course.name;
+                select.appendChild(option);
+            });
+        }
+
+        // Initialize admin credentials if not set
+        function initializeAdminCredentials() {
+            if (!localStorage.getItem(LS_KEYS.ADMIN_CREDENTIALS)) {
+                const adminCredentials = {
+                    username: 'admin',
+                    password: 'asdc@123'
+                };
+                localStorage.setItem(LS_KEYS.ADMIN_CREDENTIALS, JSON.stringify(adminCredentials));
+            }
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Course Registration form
+            document.getElementById('courseRegistrationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (this.checkValidity()) {
+                    handleCourseRegistration(this);
+                } else {
+                    this.classList.add('was-validated');
+                }
+            });
+            
+            // User Registration form
+            document.getElementById('userRegistrationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (validatePasswordMatch() && this.checkValidity()) {
+                    handleUserRegistration(this);
+                } else {
+                    this.classList.add('was-validated');
+                }
+            });
+            
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (this.checkValidity()) {
+                    handleUserLogin(this);
+                } else {
+                    this.classList.add('was-validated');
+                }
+            });
+            
+            // Contact form
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (this.checkValidity()) {
+                    handleContactMessage(this);
+                } else {
+                    this.classList.add('was-validated');
+                }
+            });
+            
+            // Donate form
+            document.getElementById('donateForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (this.checkValidity()) {
+                    handleDonation(this);
+                } else {
+                    this.classList.add('was-validated');
+                }
+            });
+            
+            // Admin login form
+            document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (this.checkValidity()) {
+                    handleAdminLogin(this);
+                } else {
+                    this.classList.add('was-validated');
+                }
+            });
+            
+            // Logout button
+            document.getElementById('logoutBtn').addEventListener('click', handleAdminLogout);
+            
+            // Back to site button
+            document.getElementById('backToSiteBtn').addEventListener('click', function() {
+                document.getElementById('adminPanel').style.display = 'none';
+                window.scrollTo(0, 0);
+            });
+            
+            // Export buttons
+            document.getElementById('exportCSVBtn').addEventListener('click', exportRegistrationsCSV);
+            document.getElementById('exportMessagesCSV').addEventListener('click', exportMessagesCSV);
+            document.getElementById('exportDonationsCSV').addEventListener('click', exportDonationsCSV);
+            
+            // Clear buttons
+            document.getElementById('clearRegsBtn').addEventListener('click', clearRegistrations);
+            document.getElementById('clearMsgsBtn').addEventListener('click', clearMessages);
+            
+            // Donation amount buttons
+            document.querySelectorAll('.amount-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const amount = this.getAttribute('data-amount');
+                    document.getElementById('customAmount').value = amount;
+                });
+            });
+            
+            // Admin forms
+            document.getElementById('addCourseForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (this.checkValidity()) {
+                    handleAddCourse(this);
+                } else {
+                    this.classList.add('was-validated');
+                }
+            });
+            
+            document.getElementById('addAdvisoryForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (this.checkValidity()) {
+                    handleAddAdvisoryMember(this);
+                } else {
+                    this.classList.add('was-validated');
+                }
+            });
+            
+            document.getElementById('addGalleryForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (this.checkValidity()) {
+                    handleAddGalleryImage(this);
+                } else {
+                    this.classList.add('was-validated');
+                }
+            });
+            
+            // Password confirmation validation
+            document.getElementById('confirmPassword').addEventListener('input', validatePasswordMatch);
+            
+            // All courses modal
+            document.getElementById('allCoursesModal').addEventListener('show.bs.modal', populateAllCoursesModal);
+        }
+
+        // Validate password match
+        function validatePasswordMatch() {
+            const password = document.getElementById('regPassword');
+            const confirmPassword = document.getElementById('confirmPassword');
+            
+            if (password.value !== confirmPassword.value) {
+                confirmPassword.setCustomValidity('Passwords do not match');
+                return false;
+            } else {
+                confirmPassword.setCustomValidity('');
+                return true;
+            }
+        }
+
+        // Initialize navbar scroll behavior
+        function initNavbarScroll() {
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // Get registrations from localStorage
+        function getRegistrations() {
+            const regs = localStorage.getItem(LS_KEYS.REGISTRATIONS);
+            return regs ? JSON.parse(regs) : [];
+        }
+
+        // Save registrations to localStorage
+        function saveRegistrations(regs) {
+            localStorage.setItem(LS_KEYS.REGISTRATIONS, JSON.stringify(regs));
+        }
+
+        // Get messages from localStorage
+        function getMessages() {
+            const msgs = localStorage.getItem(LS_KEYS.MESSAGES);
+            return msgs ? JSON.parse(msgs) : [];
+        }
+
+        // Save messages to localStorage
+        function saveMessages(msgs) {
+            localStorage.setItem(LS_KEYS.MESSAGES, JSON.stringify(msgs));
+        }
+
+        // Get users from localStorage
+        function getUsers() {
+            const users = localStorage.getItem(LS_KEYS.USERS);
+            return users ? JSON.parse(users) : [];
+        }
+
+        // Save users to localStorage
+        function saveUsers(users) {
+            localStorage.setItem(LS_KEYS.USERS, JSON.stringify(users));
+        }
+
+        // Get donations from localStorage
+        function getDonations() {
+            const donations = localStorage.getItem(LS_KEYS.DONATIONS);
+            return donations ? JSON.parse(donations) : [];
+        }
+
+        // Save donations to localStorage
+        function saveDonations(donations) {
+            localStorage.setItem(LS_KEYS.DONATIONS, JSON.stringify(donations));
+        }
+
+        // Get gallery images from localStorage
+        function getGalleryImages() {
+            const gallery = localStorage.getItem(LS_KEYS.GALLERY);
+            return gallery ? JSON.parse(gallery) : [];
+        }
+
+        // Save gallery images to localStorage
+        function saveGalleryImages(gallery) {
+            localStorage.setItem(LS_KEYS.GALLERY, JSON.stringify(gallery));
+        }
+
+        // Get advisory members from localStorage
+        function getAdvisoryMembers() {
+            const members = localStorage.getItem(LS_KEYS.ADVISORY_MEMBERS);
+            return members ? JSON.parse(members) : ADVISORY_MEMBERS;
+        }
+
+        // Save advisory members to localStorage
+        function saveAdvisoryMembers(members) {
+            localStorage.setItem(LS_KEYS.ADVISORY_MEMBERS, JSON.stringify(members));
+        }
+
+        // Handle course registration
+        function handleCourseRegistration(form) {
+            const formData = new FormData(form);
+            const registration = {
+                id: Date.now().toString(),
+                name: sanitizeInput(formData.get('name')),
+                email: sanitizeInput(formData.get('email')),
+                phone: sanitizeInput(formData.get('phone')),
+                course: sanitizeInput(formData.get('course')),
+                location: sanitizeInput(formData.get('location')),
+                date: new Date().toLocaleDateString()
+            };
+            
+            const registrations = getRegistrations();
+            registrations.push(registration);
+            saveRegistrations(registrations);
+            
+            // Update stats
+            document.getElementById('statTrained').textContent = registrations.length;
+            document.getElementById('adminTotalRegs').textContent = registrations.length;
+            
+            // Show success message
+            showNotification('Registration successful! We will contact you soon.', 'success');
+            
+            // Close modal and reset form
+            const modal = bootstrap.Modal.getInstance(document.getElementById('courseRegisterModal'));
+            modal.hide();
+            form.reset();
+            form.classList.remove('was-validated');
+            
+            // Refresh admin tables if admin panel is visible
+            if (document.getElementById('adminPanel').style.display === 'block') {
+                renderAdminTables();
+            }
+        }
+
+        // Handle user registration
+        function handleUserRegistration(form) {
+            const formData = new FormData(form);
+            
+            const user = {
+                id: Date.now().toString(),
+                firstName: sanitizeInput(formData.get('firstName')),
+                lastName: sanitizeInput(formData.get('lastName')),
+                email: sanitizeInput(formData.get('email')),
+                phone: sanitizeInput(formData.get('phone')),
+                password: hashPassword(formData.get('password')),
+                location: sanitizeInput(formData.get('location')),
+                date: new Date().toLocaleDateString()
+            };
+            
+            const users = getUsers();
+            
+            // Check if user already exists
+            if (users.find(u => u.email === user.email)) {
+                showNotification('An account with this email already exists. Please login instead.', 'warning');
+                return;
+            }
+            
+            users.push(user);
+            saveUsers(users);
+            
+            // Show success message
+            showNotification('Account created successfully! You can now login.', 'success');
+            
+            // Close modal and reset form
+            const modal = bootstrap.Modal.getInstance(document.getElementById('registerModal'));
+            modal.hide();
+            form.reset();
+            form.classList.remove('was-validated');
+            
+            // Open login modal
+            const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+            loginModal.show();
+        }
+
+        // Handle user login
+        function handleUserLogin(form) {
+            const email = document.getElementById('loginEmail').value;
+            const password = hashPassword(document.getElementById('loginPassword').value);
+            
+            const users = getUsers();
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                // Store logged in user in sessionStorage
+                sessionStorage.setItem('loggedInUser', JSON.stringify(user));
+                
+                // Update UI
+                updateUserUI(user);
+                
+                // Close modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                modal.hide();
+                form.reset();
+                form.classList.remove('was-validated');
+                
+                showNotification('Login successful! Welcome back, ' + user.firstName + '.', 'success');
+            } else {
+                showNotification('Invalid email or password. Please try again.', 'error');
+            }
+        }
+
+        // Handle donation
+        function handleDonation(form) {
+            const formData = new FormData(form);
+            const amount = document.getElementById('customAmount').value;
+            
+            if (!amount || amount < 100) {
+                showNotification('Please enter a valid donation amount (minimum ₹100).', 'warning');
+                return;
+            }
+            
+            const donation = {
+                id: Date.now().toString(),
+                name: sanitizeInput(formData.get('name')),
+                email: sanitizeInput(formData.get('email')),
+                phone: sanitizeInput(formData.get('phone')) || 'N/A',
+                amount: parseInt(amount),
+                message: sanitizeInput(formData.get('message')) || 'No message',
+                date: new Date().toLocaleDateString()
+            };
+            
+            const donations = getDonations();
+            donations.push(donation);
+            saveDonations(donations);
+            
+            // Update admin stats
+            document.getElementById('adminDonations').textContent = donations.length;
+            
+            // Show success message
+            showNotification(`Thank you for your generous donation of ₹${amount}! Your support helps us empower farmers across India.`, 'success');
+            
+            // Close modal and reset form
+            const modal = bootstrap.Modal.getInstance(document.getElementById('donateModal'));
+            modal.hide();
+            form.reset();
+            form.classList.remove('was-validated');
+            document.getElementById('customAmount').value = '';
+            
+            // Refresh admin tables if admin panel is visible
+            if (document.getElementById('adminPanel').style.display === 'block') {
+                renderAdminDonations();
+            }
+        }
+
+        // Handle contact message
+        function handleContactMessage(form) {
+            const formData = new FormData(form);
+            const message = {
+                id: Date.now().toString(),
+                name: sanitizeInput(formData.get('name')),
+                email: sanitizeInput(formData.get('email')),
+                phone: sanitizeInput(formData.get('phone')) || 'N/A',
+                message: sanitizeInput(formData.get('message')),
+                date: new Date().toLocaleDateString()
+            };
+            
+            const messages = getMessages();
+            messages.push(message);
+            saveMessages(messages);
+            
+            // Update stats
+            document.getElementById('adminTotalMsgs').textContent = messages.length;
+            
+            // Show success message
+            showNotification('Message sent successfully! We will get back to you soon.', 'success');
+            
+            // Reset form
+            form.reset();
+            form.classList.remove('was-validated');
+            
+            // Refresh admin tables if admin panel is visible
+            if (document.getElementById('adminPanel').style.display === 'block') {
+                renderAdminTables();
+            }
+        }
+
+        // Handle admin login
+        function handleAdminLogin(form) {
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            const adminCredentials = JSON.parse(localStorage.getItem(LS_KEYS.ADMIN_CREDENTIALS));
+            
+            if (username === adminCredentials.username && password === adminCredentials.password) {
+                // Hide login modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('adminLoginModal'));
+                modal.hide();
+                form.reset();
+                form.classList.remove('was-validated');
+                
+                // Show admin panel
+                document.getElementById('adminPanel').style.display = 'block';
+                
+                // Render admin tables
+                renderAdminTables();
+                renderAdminCourses();
+                renderAdminAdvisory();
+                renderAdminGallery();
+                renderAdminDonations();
+                
+                // Scroll to admin panel
+                document.getElementById('adminPanel').scrollIntoView();
+                
+                showNotification('Admin login successful!', 'success');
+            } else {
+                showNotification('Invalid username or password. Please try again.', 'error');
+            }
+        }
+
+        // Handle admin logout
+        function handleAdminLogout() {
+            document.getElementById('adminPanel').style.display = 'none';
+            window.scrollTo(0, 0);
+            showNotification('Admin logged out successfully.', 'info');
+        }
+
+        // Check user login status
+        function checkUserLoginStatus() {
+            const loggedInUser = sessionStorage.getItem('loggedInUser');
+            if (loggedInUser) {
+                const user = JSON.parse(loggedInUser);
+                updateUserUI(user);
+            }
+        }
+
+        // Update UI for logged in user
+        function updateUserUI(user) {
+            const userStatus = document.getElementById('userStatus');
+            if (userStatus) {
+                userStatus.textContent = user.firstName;
+            }
+        }
+
+        // Render admin tables
+        function renderAdminTables() {
+            const registrations = getRegistrations();
+            const messages = getMessages();
+            
+            // Render registrations table
+            const regsTableBody = document.querySelector('#registrationsTable tbody');
+            regsTableBody.innerHTML = '';
+            
+            registrations.forEach(reg => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${reg.id}</td>
+                    <td>${reg.name}</td>
+                    <td>${reg.email}</td>
+                    <td>${reg.phone}</td>
+                    <td>${reg.course}</td>
+                    <td>${reg.location}</td>
+                    <td>${reg.date}</td>
+                `;
+                regsTableBody.appendChild(row);
+            });
+            
+            // Render messages table
+            const msgsTableBody = document.querySelector('#messagesTable tbody');
+            msgsTableBody.innerHTML = '';
+            
+            messages.forEach(msg => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${msg.id}</td>
+                    <td>${msg.name}</td>
+                    <td>${msg.email}</td>
+                    <td>${msg.phone}</td>
+                    <td>${msg.message}</td>
+                    <td>${msg.date}</td>
+                `;
+                msgsTableBody.appendChild(row);
+            });
+        }
+
+        // Render admin courses
+        function renderAdminCourses() {
+            const coursesTableBody = document.getElementById('coursesTableBody');
+            coursesTableBody.innerHTML = '';
+            
+            COURSES.forEach(course => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${course.id}</td>
+                    <td>${course.name}</td>
+                    <td>${course.duration}</td>
+                    <td><img src="${course.image}" width="50" height="50" style="object-fit: cover;" alt="${course.name}"></td>
+                    <td>
+                        <button class="btn btn-sm btn-danger" onclick="deleteCourse(${course.id})" aria-label="Delete ${course.name}">
+                            <i class="fas fa-trash" aria-hidden="true"></i>
+                        </button>
+                    </td>
+                `;
+                coursesTableBody.appendChild(row);
+            });
+        }
+
+        // Render admin advisory members
+        function renderAdminAdvisory() {
+            const advisoryTableBody = document.getElementById('advisoryTableBody');
+            advisoryTableBody.innerHTML = '';
+            
+            const members = getAdvisoryMembers();
+            members.forEach(member => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${member.id}</td>
+                    <td>${member.name}</td>
+                    <td>${member.role}</td>
+                    <td><img src="${member.image}" width="50" height="50" style="object-fit: cover;" alt="${member.name}"></td>
+                    <td>
+                        <button class="btn btn-sm btn-danger" onclick="deleteAdvisoryMember(${member.id})" aria-label="Delete ${member.name}">
+                            <i class="fas fa-trash" aria-hidden="true"></i>
+                        </button>
+                    </td>
+                `;
+                advisoryTableBody.appendChild(row);
+            });
+        }
+
+        // Render admin gallery
+        function renderAdminGallery() {
+            const galleryContainer = document.getElementById('galleryImages');
+            galleryContainer.innerHTML = '';
+            
+            const gallery = getGalleryImages();
+            if (gallery.length === 0) {
+                // Show sample gallery images
+                SAMPLE_GALLERY.forEach(image => {
+                    const col = document.createElement('div');
+                    col.className = 'col-md-4 mb-3';
+                    col.innerHTML = `
+                        <div class="admin-gallery-item">
+                            <img src="${image.imageUrl}" alt="${image.title}" loading="lazy">
+                            <div class="admin-gallery-overlay">
+                                <button class="btn btn-sm btn-danger" onclick="deleteGalleryImage(${image.id})" aria-label="Delete ${image.title}">
+                                    <i class="fas fa-trash" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="text-center mt-2">
+                            <small>${image.title}</small>
+                            <br>
+                            <small class="text-muted">${formatDate(image.date)}</small>
+                        </div>
+                    `;
+                    galleryContainer.appendChild(col);
+                });
+            } else {
+                // Show actual gallery images
+                gallery.forEach(image => {
+                    const col = document.createElement('div');
+                    col.className = 'col-md-4 mb-3';
+                    col.innerHTML = `
+                        <div class="admin-gallery-item">
+                            <img src="${image.url}" alt="${image.title}" loading="lazy">
+                            <div class="admin-gallery-overlay">
+                                <button class="btn btn-sm btn-danger" onclick="deleteGalleryImage(${image.id})" aria-label="Delete ${image.title}">
+                                    <i class="fas fa-trash" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="text-center mt-2">
+                            <small>${image.title}</small>
+                            <br>
+                            <small class="text-muted">${formatDate(image.date)}</small>
+                        </div>
+                    `;
+                    galleryContainer.appendChild(col);
+                });
+            }
+        }
+
+        // Render admin donations
+        function renderAdminDonations() {
+            const donationsTableBody = document.getElementById('donationsTableBody');
+            donationsTableBody.innerHTML = '';
+            
+            const donations = getDonations();
+            donations.forEach(donation => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${donation.id}</td>
+                    <td>${donation.name}</td>
+                    <td>${donation.email}</td>
+                    <td>₹${donation.amount}</td>
+                    <td>${donation.phone}</td>
+                    <td>${donation.date}</td>
+                `;
+                donationsTableBody.appendChild(row);
+            });
+        }
+
+        // Open course register modal with pre-selected course
+        function openCourseRegisterModal(courseName) {
+            const select = document.getElementById('regCourseSelect');
+            select.value = courseName;
+            
+            const modal = new bootstrap.Modal(document.getElementById('courseRegisterModal'));
+            modal.show();
+        }
+
+        // Handle add course
+        function handleAddCourse(form) {
+            const formData = new FormData(form);
+            const course = {
+                id: Date.now(),
+                name: sanitizeInput(formData.get('courseName')),
+                duration: sanitizeInput(formData.get('duration')),
+                image: sanitizeInput(formData.get('imageUrl')),
+                description: sanitizeInput(formData.get('description'))
+            };
+            
+            COURSES.push(course);
+            saveToLocalStorage();
+            
+            // Update UI
+            renderCourses();
+            renderAdminCourses();
+            populateCourseSelect();
+            
+            // Update stats
+            document.getElementById('statCourses').textContent = COURSES.length;
+            document.getElementById('adminCourses').textContent = COURSES.length;
+            
+            // Close modal and reset form
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addCourseModal'));
+            modal.hide();
+            form.reset();
+            form.classList.remove('was-validated');
+            
+            showNotification('Course added successfully!', 'success');
+        }
+
+        // Handle add advisory member
+        function handleAddAdvisoryMember(form) {
+            const formData = new FormData(form);
+            const member = {
+                id: Date.now(),
+                name: sanitizeInput(formData.get('name')),
+                role: sanitizeInput(formData.get('role')),
+                image: sanitizeInput(formData.get('imageUrl')),
+                bio: sanitizeInput(formData.get('bio'))
+            };
+            
+            const members = getAdvisoryMembers();
+            members.push(member);
+            saveAdvisoryMembers(members);
+            
+            // Update UI
+            renderAdvisoryMembers();
+            renderAdminAdvisory();
+            
+            // Update stats
+            document.getElementById('statAdvisors').textContent = members.length;
+            
+            // Close modal and reset form
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addAdvisoryModal'));
+            modal.hide();
+            form.reset();
+            form.classList.remove('was-validated');
+            
+            showNotification('Advisory member added successfully!', 'success');
+        }
+
+        // Handle add gallery image
+        function handleAddGalleryImage(form) {
+            const formData = new FormData(form);
+            const image = {
+                id: Date.now(),
+                title: sanitizeInput(formData.get('imageTitle')),
+                description: sanitizeInput(formData.get('description')),
+                url: sanitizeInput(formData.get('imageUrl')),
+                date: new Date().toISOString().split('T')[0] // Current date in YYYY-MM-DD format
+            };
+            
+            const gallery = getGalleryImages();
+            gallery.push(image);
+            saveGalleryImages(gallery);
+            
+            // Update UI
+            renderGallery();
+            renderAdminGallery();
+            
+            // Close modal and reset form
+            const modal = bootstrap.Modal.getInstance(document.getElementById('addGalleryModal'));
+            modal.hide();
+            form.reset();
+            form.classList.remove('was-validated');
+            
+            showNotification('Gallery image added successfully!', 'success');
+        }
+
+        // Delete course
+        function deleteCourse(courseId) {
+            if (confirm('Are you sure you want to delete this course?')) {
+                COURSES = COURSES.filter(course => course.id !== courseId);
+                saveToLocalStorage();
+                renderCourses();
+                renderAdminCourses();
+                populateCourseSelect();
+                
+                // Update stats
+                document.getElementById('statCourses').textContent = COURSES.length;
+                document.getElementById('adminCourses').textContent = COURSES.length;
+                
+                showNotification('Course deleted successfully!', 'success');
+            }
+        }
+
+        // Delete advisory member
+        function deleteAdvisoryMember(memberId) {
+            if (confirm('Are you sure you want to delete this advisory member?')) {
+                const members = getAdvisoryMembers().filter(member => member.id !== memberId);
+                saveAdvisoryMembers(members);
+                renderAdvisoryMembers();
+                renderAdminAdvisory();
+                
+                // Update stats
+                document.getElementById('statAdvisors').textContent = members.length;
+                
+                showNotification('Advisory member deleted successfully!', 'success');
+            }
+        }
+
+        // Delete gallery image
+        function deleteGalleryImage(imageId) {
+            if (confirm('Are you sure you want to delete this gallery image?')) {
+                const gallery = getGalleryImages().filter(image => image.id !== imageId);
+                saveGalleryImages(gallery);
+                renderGallery();
+                renderAdminGallery();
+                showNotification('Gallery image deleted successfully!', 'success');
+            }
+        }
+
+        // Initialize QR scanner simulation
+        function initializeQRScanner() {
+            const qrScanner = document.getElementById('qrScanner');
+            if (qrScanner) {
+                qrScanner.addEventListener('click', function() {
+                    simulateQRScan();
+                });
+            }
+        }
+
+        // Simulate QR scan
+        function simulateQRScan() {
+            const qrScanner = document.getElementById('qrScanner');
+            const qrSuccess = document.getElementById('qrSuccess');
+            
+            // Hide scanner and show success message
+            qrScanner.style.display = 'none';
+            qrSuccess.style.display = 'block';
+            
+            // Auto reset after 5 seconds
+            setTimeout(resetQRScanner, 5000);
+        }
+
+        // Reset QR scanner
+        function resetQRScanner() {
+            const qrScanner = document.getElementById('qrScanner');
+            const qrSuccess = document.getElementById('qrSuccess');
+            
+            qrScanner.style.display = 'block';
+            qrSuccess.style.display = 'none';
+        }
+
+        // Function to populate the all courses modal
+        function populateAllCoursesModal() {
+            const tableBody = document.getElementById('allCoursesTable');
+            tableBody.innerHTML = '';
+            
+            COURSES.forEach(course => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${course.name}</td>
+                    <td>${course.duration}</td>
+                    <td>Practical hands-on training and certification in ${course.name.toLowerCase()}.</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary" onclick="openCourseRegisterModal('${course.name}')">
+                            Register
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Export registrations as CSV
+        function exportRegistrationsCSV() {
+            const registrations = getRegistrations();
+            if (registrations.length === 0) {
+                showNotification('No registrations to export.', 'info');
+                return;
+            }
+            
+            let csvContent = 'ID,Name,Email,Phone,Course,Location,Date\n';
+            registrations.forEach(reg => {
+                csvContent += `"${reg.id}","${reg.name}","${reg.email}","${reg.phone}","${reg.course}","${reg.location}","${reg.date}"\n`;
+            });
+            
+            downloadFile(csvContent, 'asdc_registrations.csv', 'text/csv');
+            showNotification('Registrations exported successfully!', 'success');
+        }
+
+        // Export messages as CSV
+        function exportMessagesCSV() {
+            const messages = getMessages();
+            if (messages.length === 0) {
+                showNotification('No messages to export.', 'info');
+                return;
+            }
+            
+            let csvContent = 'ID,Name,Email,Phone,Message,Date\n';
+            messages.forEach(msg => {
+                csvContent += `"${msg.id}","${msg.name}","${msg.email}","${msg.phone}","${msg.message}","${msg.date}"\n`;
+            });
+            
+            downloadFile(csvContent, 'asdc_messages.csv', 'text/csv');
+            showNotification('Messages exported successfully!', 'success');
+        }
+
+        // Export donations as CSV
+        function exportDonationsCSV() {
+            const donations = getDonations();
+            if (donations.length === 0) {
+                showNotification('No donations to export.', 'info');
+                return;
+            }
+            
+            let csvContent = 'ID,Name,Email,Amount,Phone,Date\n';
+            donations.forEach(donation => {
+                csvContent += `"${donation.id}","${donation.name}","${donation.email}","${donation.amount}","${donation.phone}","${donation.date}"\n`;
+            });
+            
+            downloadFile(csvContent, 'asdc_donations.csv', 'text/csv');
+            showNotification('Donations exported successfully!', 'success');
+        }
+
+        // Clear all registrations
+        function clearRegistrations() {
+            if (confirm('Are you sure you want to clear all registrations? This action cannot be undone.')) {
+                saveRegistrations([]);
+                
+                // Update stats
+                document.getElementById('statTrained').textContent = 0;
+                document.getElementById('adminTotalRegs').textContent = 0;
+                
+                // Render admin tables
+                renderAdminTables();
+                
+                showNotification('All registrations have been cleared.', 'info');
+            }
+        }
+
+        // Clear all messages
+        function clearMessages() {
+            if (confirm('Are you sure you want to clear all messages? This action cannot be undone.')) {
+                saveMessages([]);
+                
+                // Update stats
+                document.getElementById('adminTotalMsgs').textContent = 0;
+                
+                // Render admin tables
+                renderAdminTables();
+                
+                showNotification('All messages have been cleared.', 'info');
+            }
+        }
+
+        // Helper function to download files
+        function downloadFile(content, fileName, contentType) {
+            const blob = new Blob([content], { type: contentType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notificationContainer = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'error' ? 'danger' : type} alert-dismissible fade show`;
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            `;
+            notificationContainer.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Sanitize input to prevent XSS
+        function sanitizeInput(input) {
+            const div = document.createElement('div');
+            div.textContent = input;
+            return div.innerHTML;
+        }
+
+        // Hash passwords (in a real app, use a proper hashing library)
+        function hashPassword(password) {
+            // This is a simple placeholder - in production, use a proper hashing algorithm
+            return btoa(password);
+        }
+    </script>
+</body>
+</html>
